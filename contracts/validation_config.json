@@ -1,0 +1,22 @@
+ {
+    "order_id": {
+        "dtype": "int64",
+        "required": true,
+        "not_null": true
+    },
+    "order_date": {
+        "dtype": "str",
+        "required": true,
+        "not_null": true
+    },
+    "sale_price": {
+        "dtype": "float64",
+        "required": true,
+        "not_null": true
+    },
+    "profit": {
+        "dtype": "float64",
+        "required": true,
+        "not_null": true
+    }
+}

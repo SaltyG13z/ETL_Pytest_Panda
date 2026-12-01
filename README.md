@@ -1,0 +1,111 @@
+ # Toy Orders Data Validation Framework
+
+## 📌 Overview
+
+This project simulates a real-world ETL pipeline and implements an ETL data validation framework to ensure data quality and integrity is achieved using ETL testing techniques. Once the code is uploaded to SQL Server Express 2025. Further analysis can be done via SQL Server Management Studio using SQL.
+
+The framework validates a custom toy sales dataset that is automatically downloaded and extracted from Kaggle is extracted via Python code. It uses Python, Pandas, and Pytest to finally SQLAlchemy to upload the data table via ODBC to an SQL Server 2025 Express is a free edition of Microsoft's relational database engine designed for learning, development.
+ 
+
+---
+
+## 🧠 Problem Statement
+
+Preparing correct data pipelines is important for businesses. Poor data entry, corrupt and missing records and system failures cause delays leading to poor data quality (nulls, duplicates, invalid values) these errors can lead to incorrect analytics and business decisions that cause income loss, poor customer experience and transaction delays.
+
+This project ensures:
+
+- Clean and reliable data with no record loss
+- Automated validation before data consumption
+
+---
+
+## 🏗️ Architecture
+
+Extract Raw Data (toy_orders.csv) → Transformation → Processed Data → Pytest Validation (clean_toy_orders.csv) → Load into SQL Express 2025 Integration ()
+
+---
+
+## ⚙️ Tech Stack
+
+- Python
+- Pandas
+- Pytest
+- SQLAlchemy 
+
+---
+
+## 🔄 Workflow
+
+1. Download and extract raw dataset from Kaggle to (data/raw/toy_orders.csv). Dataset is available at https://www.kaggle.com/datasets/salvadormgarza/toy-orders
+2. Perform transformation:
+   - Update null values but do not delete records
+   - Remove duplicates
+   - Apply business validation rules
+
+3. Save processed dataset under data/processed/clean_toy_orders.csv
+4. Run Pytest automated validation tests
+5. Load transformed dataset to SQL Server Express for further analysis
+
+---
+
+## 🧪 Validation Checks
+
+- Null value conversion but not deletion
+- Duplicate record removed validation
+- Business rule validation via XML contract validation using JSON
+- Modular decomposition of logic using custom functions in data utilities file.
+
+---
+
+## 📂 Project Structure
+
+```
+healthcare-data-validation-framework/
+│
+├── config/
+├── data/
+│   ├── raw/
+│   ├── processed/
+├── transformation/
+│   ├── data_utils/
+│   ├── data_validation/
+├── tests/
+|   |──test_conftest  
+|   |──test_etl_csv_to_db
+├── README.md
+```
+
+---
+
+## ▶️ How to Run Locally
+
+```python
+python -m transformation.test_etl
+pytest
+```
+
+
+---
+
+## 💡 Key Highlights
+
+- Config-driven validation framework
+- Reusable pytest fixtures and panda validation functions
+- End-to-end ETL testing simulation
+- SQL Express 2025 integration for further SQL testing
+
+---
+
+## 🚀 Future Enhancements
+
+- Integration with CI/Pipelines (Jenkins or GitHub actions via Docker)
+- Integration with PostgreSQL / Snowflake
+- Data reconciliation (source vs target)
+- Dashboard for validation reports
+
+---
+
+## 👤 Author
+
+Sal Garza (always adapting to change and evolving)
