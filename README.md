@@ -108,4 +108,4 @@ pytest
 
 ## 👤 Author
 
-Sal Garza (always adapting to change and evolving)
+Sal Garza (Lifetime Learner always adapting to change and evolving)
