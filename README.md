@@ -22,7 +22,7 @@ This project ensures:
 
 ## 🏗️ Architecture
 
-Extract Raw Data (toy_orders.csv) → Transformation → Processed Data → Pytest Validation (clean_toy_orders.csv) → Load into SQL Express 2025 Integration ()
+Extract Raw Data (toy_orders.csv) → Transformation → Processed Data → Pytest Validation (clean_toy_orders.csv) → Load into SQL Server Express 2025 (via SQLAlchemy/ODBC)
 
 ---
 
@@ -53,7 +53,7 @@ Extract Raw Data (toy_orders.csv) → Transformation → Processed Data → Pyte
 
 - Null value conversion but not deletion
 - Duplicate record removed validation
-- Business rule validation via XML contract validation using JSON
+- Business rule validation driven by a JSON contract (contracts/validation_config.json)
 - Modular decomposition of logic using custom functions in data utilities file.
 
 ---
@@ -61,18 +61,22 @@ Extract Raw Data (toy_orders.csv) → Transformation → Processed Data → Pyte
 ## 📂 Project Structure
 
 ```
-healthcare-data-validation-framework/
+ETL_Pytest_Panda/
 │
-├── config/
+├── contracts/
+│   ├── validation_config.json
 ├── data/
 │   ├── raw/
 │   ├── processed/
 ├── transformation/
-│   ├── data_utils/
-│   ├── data_validation/
+│   ├── data_utils.py
+│   ├── data_validations.py
+│   ├── test_etl.py
 ├── tests/
-|   |──test_conftest  
-|   |──test_etl_csv_to_db
+│   ├── test_conftest.py
+│   ├── test_etl_csv_to_db.py
+├── pytest.ini
+├── LICENSE
 ├── README.md
 ```
 
