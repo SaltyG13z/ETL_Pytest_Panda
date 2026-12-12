@@ -1,0 +1,5 @@
+{
+    "table": "clean_toy_orders",
+    "key_columns": ["order_id", "order_date", "product_id"],
+    "numeric_tolerance": 0.005
+}

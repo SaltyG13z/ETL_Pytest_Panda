@@ -55,6 +55,7 @@ Extract Raw Data (toy_orders.csv) → Transformation → Processed Data → Pyte
 - Duplicate record removed validation
 - Business rule validation driven by a JSON contract (contracts/validation_config.json)
 - Modular decomposition of logic using custom functions in data utilities file.
+- Source vs target reconciliation (processed CSV vs the loaded SQL table), driven by contracts/reconciliation_config.json: row counts, schema/columns, composite-key match and duplicates (order_id alone repeats in the data), column-level value comparison with numeric tolerance, and per-column checksums (null counts and sums). Mismatches are reported per check and column with example keys.
 
 ---
 
@@ -65,15 +66,19 @@ ETL_Pytest_Panda/
 │
 ├── contracts/
 │   ├── validation_config.json
+│   ├── reconciliation_config.json
 ├── data/
 │   ├── raw/
 │   ├── processed/
 ├── transformation/
 │   ├── data_utils.py
 │   ├── data_validations.py
+│   ├── data_reconciliation.py
 │   ├── test_etl.py
 ├── tests/
 │   ├── test_conftest.py
+│   ├── conftest.py
+│   ├── test_reconciliation.py
 │   ├── test_etl_csv_to_db.py
 ├── pytest.ini
 ├── LICENSE
@@ -89,6 +94,12 @@ python -m transformation.test_etl
 pytest
 ```
 
+Run only the reconciliation tests (the SQL Server one needs the table loaded by `python -m transformation.test_etl` and skips otherwise):
+
+```bash
+pytest tests/test_reconciliation.py -v -rs
+```
+
 
 ---
 
@@ -98,6 +109,7 @@ pytest
 - Reusable pytest fixtures and panda validation functions
 - End-to-end ETL testing simulation
 - SQL Express 2025 integration for further SQL testing
+- Reconciliation tests run against an in-memory SQLite target; the SQL Server test skips automatically when the instance is unreachable
 
 ---
 
@@ -105,7 +117,6 @@ pytest
 
 - Integration with CI/Pipelines (Jenkins or GitHub actions via Docker)
 - Integration with PostgreSQL / Snowflake
-- Data reconciliation (source vs target)
 - Dashboard for validation reports
 
 ---
