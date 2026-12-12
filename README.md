@@ -61,18 +61,22 @@ Extract Raw Data (toy_orders.csv) → Transformation → Processed Data → Pyte
 ## 📂 Project Structure
 
 ```
-healthcare-data-validation-framework/
+ETL_Pytest_Panda/
 │
-├── config/
+├── contracts/
+│   ├── validation_config.json
 ├── data/
 │   ├── raw/
 │   ├── processed/
 ├── transformation/
-│   ├── data_utils/
-│   ├── data_validation/
+│   ├── data_utils.py
+│   ├── data_validations.py
+│   ├── test_etl.py
 ├── tests/
-|   |──test_conftest  
-|   |──test_etl_csv_to_db
+│   ├── test_conftest.py
+│   ├── test_etl_csv_to_db.py
+├── pytest.ini
+├── LICENSE
 ├── README.md
 ```
 
