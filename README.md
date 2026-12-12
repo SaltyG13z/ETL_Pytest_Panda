@@ -53,7 +53,7 @@ Extract Raw Data (toy_orders.csv) → Transformation → Processed Data → Pyte
 
 - Null value conversion but not deletion
 - Duplicate record removed validation
-- Business rule validation via XML contract validation using JSON
+- Business rule validation driven by a JSON contract (contracts/validation_config.json)
 - Modular decomposition of logic using custom functions in data utilities file.
 
 ---
