@@ -22,7 +22,7 @@ This project ensures:
 
 ## 🏗️ Architecture
 
-Extract Raw Data (toy_orders.csv) → Transformation → Processed Data → Pytest Validation (clean_toy_orders.csv) → Load into SQL Express 2025 Integration ()
+Extract Raw Data (toy_orders.csv) → Transformation → Processed Data → Pytest Validation (clean_toy_orders.csv) → Load into SQL Server Express 2025 (via SQLAlchemy/ODBC)
 
 ---
 
