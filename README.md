@@ -80,6 +80,7 @@ ETL_Pytest_Panda/
 │   ├── conftest.py
 │   ├── test_reconciliation.py
 │   ├── test_etl_csv_to_db.py
+|   |── test_validations_and_load.py
 ├── pytest.ini
 ├── LICENSE
 ├── README.md
